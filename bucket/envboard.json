@@ -1,12 +1,12 @@
 {
-    "version": "0.3.0",
-    "description": "Multi-environment HTTP proxy manager: one environment per port, several environments running at once.",
+    "version": "0.5.0",
+    "description": "Local multi-environment HTTP proxy workbench with a native NSH desktop shell.",
     "homepage": "https://github.com/Slothtron/envboard",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Slothtron/envboard/releases/download/v0.3.0/envboard.exe",
-            "hash": "5411fd7fc361a54853b28c8d68aa5316472478b38bad08fba01f374f629bc1cb"
+            "url": "https://github.com/Slothtron/envboard/releases/download/v0.5.0/envboard-portable.zip",
+            "hash": "ea3a8b38d517f715bda6ac31ad6fbfea270a6c90d946c8237ccf628c777bd2c5"
         }
     },
     "bin": "envboard.exe",
@@ -16,13 +16,16 @@
             "envboard"
         ]
     ],
-    "persist": "envboard-data",
-    "post_install": "Set-Content -LiteralPath \"$dir\\envboard.portable\" -Value 'envboard portable marker (created by scoop); state: persist/envboard/envboard-data' -Encoding ascii",
+    "persist": [
+        "envboard-data"
+    ],
+    "pre_install": "if (Get-Process envboard -ErrorAction SilentlyContinue) { throw 'Close envboard from its tray menu before installing or upgrading.' }",
+    "pre_uninstall": "if (Get-Process envboard -ErrorAction SilentlyContinue) { throw 'Close envboard from its tray menu before uninstalling.' }",
     "notes": [
-        "Requires the WebView2 runtime (already present on most Windows 10/11 machines).",
-        "This is the portable build: state (ledger, rules, shared CA, lock) lives in $persist_dir\\envboard-data and survives 'scoop update'.",
-        "Portable form runs as its own instance: window title is suffixed '(portable)', default port range is 17000-17999, and the WebView2 profile is separate, so it can run alongside the installer build.",
-        "Upgrading from a build that stored state in %LOCALAPPDATA%\\envboard? Close envboard, then move that folder to $persist_dir\\envboard-data before the first launch; otherwise you start with an empty environment list."
+        "Installs the official portable build: envboard.exe plus the envboard.portable marker shipped in the zip. State (ledger, rules, shared CA, UI preferences) lives in $persist_dir\\envboard-data and survives 'scoop update'.",
+        "The desktop shell is native NSH; WebView2 is not required.",
+        "Before installing, updating or uninstalling, exit envboard from its tray menu. Closing the window only hides it to the tray; Scoop refuses to continue while envboard is running.",
+        "Uninstalling does not delete the persisted state; it stays in $persist_dir\\envboard-data until removed manually."
     ],
     "checkver": {
         "github": "https://github.com/Slothtron/envboard"
@@ -30,10 +33,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Slothtron/envboard/releases/download/v$version/envboard.exe",
+                "url": "https://github.com/Slothtron/envboard/releases/download/v$version/envboard-portable.zip",
                 "hash": {
                     "url": "https://github.com/Slothtron/envboard/releases/download/v$version/SHA256SUMS",
-                    "regex": "([a-fA-F0-9]{64})\\s+\\*?envboard\\.exe"
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?envboard-portable\\.zip"
                 }
             }
         }

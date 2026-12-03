@@ -22,7 +22,7 @@ scoop install slothtron/workbuddy-cn
 | `feishu` | 字节飞书（feishu.cn）。x64 + 32bit 双架构；版本/下载地址/MD5 全部取自官方 `api/downloads` 接口 |
 | `anode` | skulitom/Anode（MIT）。Windows 后台 computer-use MCP server/CLI（独立子会话，给 Claude Code/Codex 用）。x64；portable zip，上游仓库自己也是 scoop bucket |
 | `winc` | DEEIX 的 Rust 文本编辑器（winc.si，Apache-2.0）。装的是官方 portable zip，`winc` 兼作 `git core.editor` |
-| `envboard` | 多环境代理管理器（本仓项目，Tauri 桌面 + 进程内代理引擎，github.com/Slothtron/envboard）。装的是官方免安装 exe，按**便携形态**运行：`post_install` 写 `envboard.portable` 标记，状态经 `persist` 落到 `scoop\persist\envboard\envboard-data`。需要 WebView2 |
+| `envboard` | 多环境代理管理器（本仓项目，NSH 原生桌面壳 + 进程内代理引擎，github.com/Slothtron/envboard）。装的是官方 `envboard-portable.zip`（内含 `envboard.portable` 标记），按**便携形态**运行，状态经 `persist` 落到 `scoop\persist\envboard\envboard-data`。不需要 WebView2 |
 
 `workbuddy-cn` 与 Extras 里的 `workbuddy`（国际版）可以同时安装：两者主程序名不同（`WorkBuddy.exe` / `WorkBuddyAI.exe`），用户数据分别落在 `%APPDATA%\WorkBuddy` 与 `%APPDATA%\WorkBuddy AI`，互不干扰。
 
@@ -30,12 +30,14 @@ scoop install slothtron/workbuddy-cn
 
 ### envboard 的数据目录
 
-`envboard` 按**便携形态**装：清单用 `post_install` 在安装目录写 `envboard.portable` 标记，并用 `persist` 把 `envboard-data` 链到 `scoop\persist\envboard\envboard-data`，升级不丢数据。
+`envboard` 按**便携形态**装：清单装的是官方 `envboard-portable.zip`（内含 `envboard.exe` 与 `envboard.portable` 标记），并用 `persist` 把 `envboard-data` 链到 `scoop\persist\envboard\envboard-data`，升级不丢数据。
 
 - `persist` 不能省：`scoop\apps\envboard\<version>` 在升级/`scoop cleanup` 时会被替换，数据留在版本目录就等于丢。
 - 之前按旧清单装过的，数据在 `%LOCALAPPDATA%\envboard`：关掉应用，把该目录内容移到 `scoop\persist\envboard\envboard-data` 再启动，否则环境列表是空的。
-- 清单改动不会自动重装：`scoop install envboard --force` 才会重新执行 `persist` 与 `post_install`。
-- 0.2.0 起完整支持便携形态：标题带「（portable）」、WebView2 profile 与默认端口段（17000-17999）独立，可与 NSIS 安装的正式版同时运行。0.1.0 只支持「状态随目录走」，同时跑会撞端口。0.2.1 为 UI/UX 整改版本（方向A 设备控制台），形态与数据目录不变。
+- 清单改动不会自动重装：`scoop install envboard --force` 才会重新执行 `persist`。
+- 0.3.0 起桌面壳为 NSH 原生实现，不再依赖 WebView2；0.5.0 起直接用上游官方 `envboard-portable.zip`，不再由清单自己写标记。便携数据布局不变，从 0.2.x 升级不需要迁移文件。
+- **安装、升级或卸载前先托盘退出**：关窗只会隐藏到托盘。清单的 `pre_install` / `pre_uninstall` 检测到 `envboard` 进程时会中止操作，避免强杀绕过停实例与 WAL 合并。
+- 卸载只移除 Scoop 安装文件，不删除 `persist` 中的账本与 CA；这些数据会保留到手动清理 `scoop\persist\envboard`。
 
 ### qoder-cn 的 launcher 状态文件
 
