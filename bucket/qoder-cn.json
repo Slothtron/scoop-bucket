@@ -1,12 +1,12 @@
 {
-    "version": "0.6.1",
+    "version": "0.6.2",
     "description": "An AI-powered coding IDE from Alibaba (China edition).",
     "homepage": "https://qoder.cn",
     "license": "Proprietary",
     "architecture": {
         "64bit": {
-            "url": "https://static.qoder.com.cn/qoder-app/releases/0.6.1/Qoder-CN-win-x64-user.exe#/dl.7z",
-            "hash": "f4d0e490deb3509018758f303d5263ffcc267399c968d4b4506eb3a054016749"
+            "url": "https://static.qoder.com.cn/qoder-app/releases/0.6.2/Qoder-CN-win-x64-user.exe#/dl.7z",
+            "hash": "216062d4857e6d216c282be0c6173d90e39dc7332690beec89f8ac78ffc91691"
         }
     },
     "installer": {
