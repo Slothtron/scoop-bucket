@@ -1,5 +1,5 @@
 {
-    "version": "2.4.6-26120502",
+    "version": "2.4.7-26120702",
     "description": "An AI office assistant from Alibaba that gets work done (China edition).",
     "homepage": "https://qwenwork.cn",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://assets.qwenwork.cn/cicd/qwenworkcn/builds/261205/rel/34e3c4bd5e18b4516c8b2cf1b8da3d64/qwenworkcn_2.4.6-26120502_x64-update-package.7z",
-            "hash": "md5:7368cd5e74fab4bdf8c0d19ef751d579",
+            "url": "https://assets.qwenwork.cn/cicd/qwenworkcn/builds/261207/rel/bcadca3b4a7915e5aeb843dd51539398/qwenworkcn_2.4.7-26120702_x64-update-package.7z",
+            "hash": "md5:c33f2987d06d8ee42609b18fa7d552e3",
             "extract_dir": "app"
         }
     },
