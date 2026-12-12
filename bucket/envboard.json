@@ -1,12 +1,12 @@
 {
-    "version": "0.5.0",
+    "version": "0.5.2",
     "description": "Local multi-environment HTTP proxy workbench with a native NSH desktop shell.",
     "homepage": "https://github.com/Slothtron/envboard",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Slothtron/envboard/releases/download/v0.5.0/envboard-portable.zip",
-            "hash": "ea3a8b38d517f715bda6ac31ad6fbfea270a6c90d946c8237ccf628c777bd2c5"
+            "url": "https://github.com/Slothtron/envboard/releases/download/v0.5.2/envboard-portable.zip",
+            "hash": "fdd93225e220d254286abf0da9930487a4869ae16cb92f30461bbc6a634290f9"
         }
     },
     "bin": "envboard.exe",
@@ -16,9 +16,7 @@
             "envboard"
         ]
     ],
-    "persist": [
-        "envboard-data"
-    ],
+    "persist": "envboard-data",
     "pre_install": "if (Get-Process envboard -ErrorAction SilentlyContinue) { throw 'Close envboard from its tray menu before installing or upgrading.' }",
     "pre_uninstall": "if (Get-Process envboard -ErrorAction SilentlyContinue) { throw 'Close envboard from its tray menu before uninstalling.' }",
     "notes": [
