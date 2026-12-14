@@ -1,14 +1,15 @@
 {
-    "version": "0.5.2",
+    "version": "0.5.3",
     "description": "Local multi-environment HTTP proxy workbench with a native NSH desktop shell.",
     "homepage": "https://github.com/Slothtron/envboard",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Slothtron/envboard/releases/download/v0.5.2/envboard-portable.zip",
-            "hash": "fdd93225e220d254286abf0da9930487a4869ae16cb92f30461bbc6a634290f9"
+            "url": "https://github.com/Slothtron/envboard/releases/download/v0.5.3/envboard.zip",
+            "hash": "2053ed2e532587e675f0a9c3425d852d76d3353be42281fdc110d6de8152dc2d"
         }
     },
+    "extract_dir": "envboard",
     "bin": "envboard.exe",
     "shortcuts": [
         [
@@ -18,9 +19,10 @@
     ],
     "persist": "envboard-data",
     "pre_install": "if (Get-Process envboard -ErrorAction SilentlyContinue) { throw 'Close envboard from its tray menu before installing or upgrading.' }",
+    "post_install": "if (-not (Test-Path -LiteralPath (Join-Path $dir 'envboard.portable'))) { Set-Content -LiteralPath (Join-Path $dir 'envboard.portable') -Value 'envboard portable marker (written by the Scoop manifest fallback)' -Encoding ASCII }",
     "pre_uninstall": "if (Get-Process envboard -ErrorAction SilentlyContinue) { throw 'Close envboard from its tray menu before uninstalling.' }",
     "notes": [
-        "Installs the official portable build: envboard.exe plus the envboard.portable marker shipped in the zip. State (ledger, rules, shared CA, UI preferences) lives in $persist_dir\\envboard-data and survives 'scoop update'.",
+        "Installs the official portable build: envboard.zip (nsh package layout; the manifest extracts its envboard/ folder) with the envboard.portable marker. State (ledger, rules, shared CA, UI preferences) lives in $persist_dir\\envboard-data and survives 'scoop update'.",
         "The desktop shell is native NSH; WebView2 is not required.",
         "Before installing, updating or uninstalling, exit envboard from its tray menu. Closing the window only hides it to the tray; Scoop refuses to continue while envboard is running.",
         "Uninstalling does not delete the persisted state; it stays in $persist_dir\\envboard-data until removed manually."
@@ -31,10 +33,10 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Slothtron/envboard/releases/download/v$version/envboard-portable.zip",
+                "url": "https://github.com/Slothtron/envboard/releases/download/v$version/envboard.zip",
                 "hash": {
                     "url": "https://github.com/Slothtron/envboard/releases/download/v$version/SHA256SUMS",
-                    "regex": "([a-fA-F0-9]{64})\\s+\\*?envboard-portable\\.zip"
+                    "regex": "([a-fA-F0-9]{64})\\s+\\*?envboard\\.zip"
                 }
             }
         }
