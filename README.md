@@ -23,6 +23,7 @@ scoop install slothtron/workbuddy-cn
 | `anode` | skulitom/Anode（MIT）。Windows 后台 computer-use MCP server/CLI（独立子会话，给 Claude Code/Codex 用）。x64；portable zip，上游仓库自己也是 scoop bucket |
 | `winc` | DEEIX 的 Rust 文本编辑器（winc.si，Apache-2.0）。装的是官方 portable zip，`winc` 兼作 `git core.editor` |
 | `envboard` | 多环境代理管理器（本仓项目，NSH 原生桌面壳 + 进程内代理引擎，github.com/Slothtron/envboard）。装的是官方 `envboard-portable.zip`（内含 `envboard.portable` 标记），按**便携形态**运行，状态经 `persist` 落到 `scoop\persist\envboard\envboard-data`。不需要 WebView2 |
+| `dsh-desktop` | DeepSeek Harness 桌面版（dsh，MIT）。自维护版本，checkver 打厂商 feed `download.deepseek.com/dsh-desk/feeds/win-x64/stable.yml`，比官方 Versions 桶的 `deepseek-harness-pre` 更跟得上；装法与那个清单一致（NSIS 解包 `app-64.7z`），`dsh` CLI 单独 shim |
 
 `workbuddy-cn` 与 Extras 里的 `workbuddy`（国际版）可以同时安装：两者主程序名不同（`WorkBuddy.exe` / `WorkBuddyAI.exe`），用户数据分别落在 `%APPDATA%\WorkBuddy` 与 `%APPDATA%\WorkBuddy AI`，互不干扰。
 

@@ -1,0 +1,54 @@
+{
+    "version": "0.3.0-rc.2",
+    "description": "DeepSeek Harness (dsh) desktop: open-source agent harness from DeepSeek AI, desktop preview channel.",
+    "homepage": "https://deepseek.com/harness",
+    "license": "MIT",
+    "notes": [
+        "Installs the official NSIS installer payload (nsis -> 7z -> app-64.7z), same layout as the Versions bucket 'deepseek-harness-pre' manifest.",
+        "The bundled 'dsh' CLI is shimmed as 'dsh'. The Start Menu entry starts the app from the real version directory: starting it through the 'current' junction makes Electron load duplicate modules and breaks settings saves.",
+        "The built-in updater (resources\\app-update.yml) is commented out so Scoop owns version management; update with 'scoop update dsh-desktop'.",
+        "Close DeepSeek Harness before installing, updating or uninstalling; the manifest aborts while the process is running."
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://download.deepseek.com/dsh-desk/bin/win-x64/stable/deepseek-harness-0.3.0-rc.2-win-x64.exe#/dl.7z",
+            "hash": "sha512:359eb9ad60bfb1d89c39e48b739ee3b21507f442c4b5a9002419160a047d228117297ffca2f92ce83b8994d67b50ea7e0122ad18c469e5ae260b914b2944084b"
+        }
+    },
+    "pre_install": [
+        "if (Get-Process -Name 'DeepSeek Harness' -ErrorAction SilentlyContinue) { throw 'DeepSeek Harness is running. Quit it before installing or upgrading.' }",
+        "Expand-7zipArchive \"$dir\\`$PLUGINSDIR\\app-64.7z\" \"$dir\"",
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*\" -Force -Recurse"
+    ],
+    "post_install": [
+        "# Disable built-in update mechanism to prevent conflicts with Scoop's update management",
+        "$yaml = \"$dir\\resources\\app-update.yml\"",
+        "$content = Get-Content -Path $yaml | Foreach-Object {",
+        "    if ($_.StartsWith('url')) { \"$($_.Replace('url', '# url')) # Disabled by Scoop\" } else { $_ }",
+        "}",
+        "Set-Content $yaml -Value $content -Encoding ascii",
+        "# Start from the real version dir instead of the 'current' junction",
+        "startmenu_shortcut \"$original_dir\\DeepSeek Harness.exe\" 'DeepSeek Harness' $null $null $global",
+        "shim \"$original_dir\\resources\\runtime\\cli\\bin\\dsh.cmd\" $global 'dsh'"
+    ],
+    "pre_uninstall": "if (Get-Process -Name 'DeepSeek Harness' -ErrorAction SilentlyContinue) { throw 'DeepSeek Harness is running. Quit it before uninstalling.' }",
+    "post_uninstall": [
+        "rm_shim 'dsh' \"$(shimdir $global)\" $app",
+        "Remove-Item \"$(shortcut_folder $global)\\DeepSeek Harness.lnk\" -Force -ErrorAction SilentlyContinue"
+    ],
+    "checkver": {
+        "url": "https://download.deepseek.com/dsh-desk/feeds/win-x64/stable.yml",
+        "regex": "version: ([\\w.-]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://download.deepseek.com/dsh-desk/bin/win-x64/stable/deepseek-harness-$version-win-x64.exe#/dl.7z",
+                "hash": {
+                    "url": "https://download.deepseek.com/dsh-desk/feeds/win-x64/stable.yml",
+                    "regex": "(?s)sha512:.*?$base64"
+                }
+            }
+        }
+    }
+}
