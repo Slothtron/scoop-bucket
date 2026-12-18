@@ -1,12 +1,12 @@
 {
-    "version": "0.5.3",
+    "version": "0.6.0",
     "description": "Local multi-environment HTTP proxy workbench with a native NSH desktop shell.",
     "homepage": "https://github.com/Slothtron/envboard",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Slothtron/envboard/releases/download/v0.5.3/envboard.zip",
-            "hash": "2053ed2e532587e675f0a9c3425d852d76d3353be42281fdc110d6de8152dc2d"
+            "url": "https://github.com/Slothtron/envboard/releases/download/v0.6.0/envboard.zip",
+            "hash": "47563b24740f81d85997305861af580e64dce1a5cd745f25bdce5cc593f375bc"
         }
     },
     "extract_dir": "envboard",
