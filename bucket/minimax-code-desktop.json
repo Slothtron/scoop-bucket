@@ -1,5 +1,5 @@
 {
-    "version": "3.1.26",
+    "version": "3.1.29",
     "description": "MiniMax Code Desktop - AI agent desktop application for coding and office work.",
     "homepage": "https://code.minimax.cn",
     "license": "Proprietary",
@@ -10,12 +10,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://filecdn.minimax.chat/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%203.1.26-x64.exe#/dl.7z",
-            "hash": "5452fe0f8b36d23ddbbbf5bed29ac2a10da898f33aae20f88b76950850cab08a"
+            "url": "https://filecdn.minimax.chat/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%203.1.29-x64.exe#/dl.7z",
+            "hash": "af587ac9ae1eb5353530800498a0dd165a14750f8a1af5645714be4926f3ad94"
         },
         "arm64": {
-            "url": "https://filecdn.minimax.chat/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%203.1.26-arm64.exe#/dl.7z",
-            "hash": "299609b164da29fed54645a722070cfa84979ea1a036b1b1942e6875694eb8ef"
+            "url": "https://filecdn.minimax.chat/public/minimax-agent-prod/release/MiniMax%20Code%20Setup%203.1.29-arm64.exe#/dl.7z",
+            "hash": "12b20cb5c4c4843afb9b2c823857745cbe0855b50a120e492452fa8b9996d359"
         }
     },
     "installer": {
